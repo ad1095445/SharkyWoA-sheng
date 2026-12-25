@@ -205,7 +205,8 @@ jobs:
           fi
           sudo apt-get update
           sudo apt-get install -y osslsigncode
-          gh release download "$BASE_TAG" --pattern "SharkyWoA-sheng-installer-$BASE_TAG.zip" --output "$RUNNER_TEMP/base.zip"
+          # Forks do not inherit upstream release assets; fetch the pinned base from the canonical repository.
+          gh release download "$BASE_TAG" --repo SharkyWoA/SharkyWoA-sheng --pattern "SharkyWoA-sheng-installer-$BASE_TAG.zip" --output "$RUNNER_TEMP/base.zip"
       - uses: actions/download-artifact@v4
         if: needs.adreno740.result == 'success'
         with:
